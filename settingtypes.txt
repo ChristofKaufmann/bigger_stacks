@@ -1,0 +1,7 @@
+# New stack size for items whose original stack size is between 2 and 31 (e.g. 16 for ender pearls or snowballs in some games).
+# The engine limit is 65535. Changes take effect after restarting the world.
+bigger_stacks_stack_max_2_31 (New size for stacks of 2–31) int 99 1 65535
+
+# New stack size for items whose original stack size is 32 or more (e.g. 64 or 99 for most blocks and items).
+# The engine limit is 65535. Changes take effect after restarting the world.
+bigger_stacks_stack_max_32 (New size for stacks of 32 or more) int 99 1 65535

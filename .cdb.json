@@ -1,0 +1,16 @@
+{
+	"$schema": "https://content.luanti.org/api/cdb_schema/",
+	"type": "MOD",
+	"title": "Bigger Stacks",
+	"short_description": "Bigger stacks, e.g. 99 instead of 64 or 16, configurable separately for small and large stacks.",
+	"long_description": "Changes how many items fit into one inventory slot. By default, everything that stacks gets a stack size of 99, so blocks that stack to 64 and items like snowballs or eggs that stack to 16 in some games all stack to 99.\n\n## Settings\n\nFind them in *Settings → Content: Mods → Bigger Stacks*:\n\n* **New size for stacks of 2–31** (default 99), e.g. snowballs, eggs or ender pearls\n* **New size for stacks of 32 or more** (default 99), e.g. most blocks and items\n\nAny value from 1 to 65535 (the engine limit) works, so you can also make stacks smaller. Restart the world after changing a setting.\n\n## Unstackable items\n\nItems with a stack size of 1, such as tools, armor or filled buckets, stay unstackable on purpose. The engine does not support stacks of tools and would lose the extra tools when loading an inventory. Games also often assume that such items exist only once per slot, e.g. emptying a stack of water buckets would return a single empty bucket.\n\n## Good to know\n\n* Chests, hoppers and furnaces use the new stack sizes.\n* In Mineclonia, redstone comparators measure how full a container is relative to the stack size, so the same items give a weaker signal than before.\n* You can remove the mod again without losing items: bigger stacks simply stay as they are.\n\n## Compatibility\n\nThe mod does not depend on a specific game. It also adjusts items that a game registers late. Tested with Mineclonia and Minetest Game on Luanti 5.18.\n",
+	"dev_state": "ACTIVELY_DEVELOPED",
+	"ai_disclosure": "GENERATED",
+	"tags": [
+		"inventory"
+	],
+	"licenses": [
+		"MIT"
+	],
+	"issue_tracker": "https://github.com/ChristofKaufmann/bigger_stacks/issues"
+}

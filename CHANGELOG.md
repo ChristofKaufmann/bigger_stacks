@@ -1,0 +1,11 @@
+# Changelog
+
+Notable changes to this mod, newest first. Versions follow [Semantic Versioning](https://semver.org/) and are tagged in Git as `vX.Y.Z`.
+
+## Unreleased
+
+First release.
+
+- Bigger stacks for all stackable items, 99 by default. Items that originally stack to 2–31 (e.g. snowballs, eggs) and to 32 or more (most blocks) each have their own setting, up to the engine limit of 65535.
+- Unstackable items (tools, armor, filled buckets) stay unstackable.
+- Items that a game registers late are adjusted too, and containers such as chests, hoppers and furnaces use the new stack sizes.
