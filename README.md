@@ -1,6 +1,6 @@
 # Bigger Stacks
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![Luanti 5.0+](https://img.shields.io/badge/Luanti-5.0%2B-informational) ![Games: any](https://img.shields.io/badge/games-any-green)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Luanti 5.0+](https://img.shields.io/badge/Luanti-5.0%2B-informational)](https://www.luanti.org/) [![Games: any](https://img.shields.io/badge/games-any-green)](https://content.luanti.org/packages/?type=game)
 
 A Luanti mod that changes how many items fit on one inventory slot, e.g. 99 instead of 64.
 
