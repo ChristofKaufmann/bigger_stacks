@@ -46,31 +46,33 @@ To test persistence, use a client run (below). Without `player_backend` in `worl
 Run a real client in a virtual X display (needs `Xvfb` and ImageMagick):
 
 ```bash
-Xvfb :78 -screen 0 1280x720x24 & XP=$!
+Xvfb :78 -screen 0 2560x1440x24 & XP=$!
 DISPLAY=:78 luanti --go --world "$S/world" --name Player --config "$S/client.conf" --logfile "$S/log.txt" & LP=$!
 # wait until the test mod logs its marker, then a few seconds more for rendering
-DISPLAY=:78 import -window root "$S/shot.png"
+DISPLAY=:78 import -window root "$S/inventory.png"
 kill $LP; sleep 2; kill $XP
-convert "$S/shot.png" -crop 640x656+320+64 +repage screenshots/inventory-mineclonia.png
+cwebp -q 90 -m 6 -sharp_yuv -metadata none "$S/inventory.png" -o screenshots/inventory-mineclonia.webp
 ```
 
-- `client.conf`: `screen_w = 1280`, `screen_h = 720`, `enable_sound = false`, `language = en` (otherwise the UI follows the system locale), a free `port`.
-- The test mod fills the inventory in `register_on_joinplayer`, sets `core.set_timeofday(0.5)`, and after `core.after(2, ...)` shows the game's own inventory with `core.show_formspec(name, "", player:get_inventory_formspec())`, then logs a marker. The script waits for that marker in the log.
+- The screenshots are stored as WebP (ContentDB accepts PNG, JPEG and WebP). With the 3D scene, lossy WebP is much smaller than lossless; for the settings window with its flat areas, lossless is smaller.
+- ContentDB refuses screenshots smaller than 920×517 and recommends at least 1280×720. The whole window at 2560×1440 with doubled GUI size is sharp and has a good format (16:9).
+- `client.conf`: `screen_w = 2560`, `screen_h = 1440`, `gui_scaling = 2`, `hud_scaling = 2`, `enable_sound = false`, `language = en` (otherwise the UI follows the system locale), a free `port`.
+- The test mod waits until the player is out of Mineclonia's limbo (`mcl_biome_dispatch.in_limbo(player)`) plus some seconds for loading the terrain, fills the inventory, sets `core.set_timeofday(0.5)`, hides the chat lines (`hud_set_flags({chat = false})`), and after `core.after(2, ...)` shows the game's own inventory with `core.show_formspec(name, "", player:get_inventory_formspec())`, then logs a marker. The script waits for that marker in the log.
 - Mineclonia item names differ from the obvious ones: planks are `mcl_trees:wood_oak` (alias `mcl_core:wood`), there is no `mcl_core:torch`. Check `ItemStack(s):is_known()`.
-- Cropping removes the chat lines in the top left corner and the blurry world background.
+- Two clients that run a world cannot start at the same time (`Failed to bind socket`), the main menu can run next to one.
 
 ## Main menu screenshot (settings)
 
 ```bash
 mkdir -p "$S/user/mods" && ln -s "$PWD" "$S/user/mods/bigger_stacks"
-printf 'language = en\nscreen_w = 1280\nscreen_h = 720\nenable_sound = false\nmenu_clouds = false\n' > "$S/user/minetest.conf"
+printf 'language = en\nscreen_w = 2560\nscreen_h = 1440\ngui_scaling = 2\nenable_sound = false\nmenu_clouds = false\n' > "$S/user/minetest.conf"
 (DISPLAY=:79 LUANTI_USER_PATH="$S/user" luanti --config "$S/user/minetest.conf" --logfile "$S/log.txt" & echo $! > "$S/luanti.pid")
 ```
 
 - `LUANTI_USER_PATH` gives Luanti a fresh user directory, so no existing config or mod list is touched.
-- Navigate with `xdotool` and check each step with a screenshot. At 1280×720: settings gear at (1030, 150); the category list is at x ≈ 370. The mouse wheel (`click 5`) scrolls the category list only after a `mousemove` over it; clicking the scrollbar arrow or dragging the thumb did not work. "Bigger Stacks" is the last entry under "Content: Mods".
+- Navigate with `xdotool` and check each step with a screenshot. At 2560×1440 with `gui_scaling = 2`: settings gear at (2275, 183); the category list is at x ≈ 740, "Bigger Stacks" after scrolling down at (740, 1190). The mouse wheel (`click 5`) scrolls the category list only after a `mousemove` over it; clicking the scrollbar arrow or dragging the thumb did not work. "Bigger Stacks" is the last entry under "Content: Mods".
 - The menu remembers the last selected category, so a repeated click sequence can land elsewhere. Restart Luanti for a clean state.
-- Crop: `convert in.png -crop 760x638+260+41 +repage screenshots/settings.png`.
+- Crop to the settings window: `convert in.png -trim +repage "$S/settings.png"`, then `cwebp -lossless -z 9 -metadata none "$S/settings.png" -o screenshots/settings.webp`.
 - Do not start background processes with `setsid`: it can fork, so `$!` is not the Luanti PID and an old instance keeps running on the same display. Use a subshell as above and stop the processes by PID.
 
 ## ContentDB
