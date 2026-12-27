@@ -1,0 +1,2 @@
+# textdomain: bigger_stacks
+Bigger stacks, e.g. 99 instead of 64 or 16, configurable separately for small and large stacks.=スタック数の上限を増やします（例：64や16の代わりに99）。小さいスタックと大きいスタックを別々に設定できます。

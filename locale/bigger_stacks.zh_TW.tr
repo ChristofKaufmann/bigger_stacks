@@ -1,0 +1,2 @@
+# textdomain: bigger_stacks
+Bigger stacks, e.g. 99 instead of 64 or 16, configurable separately for small and large stacks.=更大的堆疊數量，例如 99 而不是 64 或 16，小堆疊和大堆疊可分別設定。

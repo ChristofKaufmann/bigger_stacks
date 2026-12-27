@@ -2,6 +2,10 @@
 
 Notable changes to this mod, newest first. Versions follow [Semantic Versioning](https://semver.org/) and are tagged in Git as `vX.Y.Z`.
 
+## Unreleased
+
+- Description translated into Chinese (simplified and traditional), Dutch, French, German, Italian, Japanese, Polish, Portuguese (Brazil), Russian, Spanish and Ukrainian.
+
 ## 1.0.0 – 2026-12-26
 
 First release.

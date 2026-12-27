@@ -12,6 +12,14 @@ Bug reports and pull requests are welcome. Please add user-facing changes to [CH
 - Mineclonia's redstone comparators measure how full a container is relative to the stack size. With bigger stacks, the same number of items gives a weaker signal (a chest full of 64-item stacks no longer gives the full signal), so redstone contraptions that depend on exact signal strengths may behave differently.
 - Mineclonia's villagers raise their prices with demand up to the stack size of the item, so prices can now go up to 99 instead of 64.
 
+## Translations
+
+The files `locale/bigger_stacks.<language>.tr` translate the mod's description (`mod.conf`). Luanti 5.9 and later shows the translated description in the content list of the main menu, and ContentDB on the package page. The names and explanations of settings (`settingtypes.txt`) cannot be translated, because Luanti looks them up only in its own translations.
+
+The left side of each line must match the English text exactly. When `description` in `mod.conf` changes, change it in every file as well. Keep translated descriptions within 200 characters; ContentDB cuts off the rest.
+
+Corrections and further languages are very welcome: the translations other than German have not been checked by native speakers.
+
 ## Removing the mod
 
 Removing the mod later loses no items. Stacks that are bigger than the original stack size stay as they are when the world is loaded, and can still be moved as a whole. New items are not added to them; they go to another slot. Hoppers take items from them one by one and fill other slots only up to the original size. A furnace whose output slot holds more than the original stack size stops smelting until the slot is emptied, as with a full slot. Tested with Mineclonia.
