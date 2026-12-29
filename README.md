@@ -1,6 +1,6 @@
 # Bigger Stacks
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Luanti 5.0+](https://img.shields.io/badge/Luanti-5.0%2B-informational)](https://www.luanti.org/) [![Games: any](https://img.shields.io/badge/games-any-green)](https://content.luanti.org/packages/?type=game)
+[![ContentDB](https://content.luanti.org/packages/ChristofKaufmann/bigger_stacks/shields/title/)](https://content.luanti.org/packages/ChristofKaufmann/bigger_stacks/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Luanti 5.0+](https://img.shields.io/badge/Luanti-5.0%2B-informational)](https://www.luanti.org/) [![Games: any](https://img.shields.io/badge/games-any-green)](https://content.luanti.org/packages/?type=game)
 
 A Luanti mod that changes how many items fit on one inventory slot, e.g. 99 instead of 64.
 
@@ -17,7 +17,9 @@ The mod does not depend on a specific game. It has been tested with Mineclonia a
 
 ## Installation
 
-Copy or clone this folder into the `mods` folder of your Luanti user directory and enable the mod for your world.
+In the main menu of Luanti, open *Content → Browse online content*, search for "Bigger Stacks" and install it. Then enable the mod for your world.
+
+Alternatively, copy or clone this folder into the `mods` folder of your Luanti user directory.
 
 ## Configuration
 
